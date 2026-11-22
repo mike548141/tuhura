@@ -17,11 +17,11 @@ line, so they overlap Open and Claimed.
 | [v1 — the committed spine (zero external dependencies)](roadmap/010-v1-committed-spine/README.md) | 12 | 0 | 4 | 0 |
 | [Post-v1 — evidence-gated](roadmap/020-post-v1-evidence-gated/README.md) | 10 | 0 | 0 | 0 |
 | [Icebox — externally gated](roadmap/030-icebox-externally-gated/README.md) | 4 | 0 | 0 | 0 |
-| [Queued reviews — refs only](roadmap/040-queued-reviews/README.md) | 3 | 0 | 3 | 0 |
+| [Queued reviews — refs only](roadmap/040-queued-reviews/README.md) | 2 | 1 | 2 | 1 |
 | [Standing threads — options that may never open](roadmap/050-standing-threads/README.md) | 2 | 0 | 0 | 0 |
 | ✅ [Record-keeping — the board's own shape](roadmap/060-record-keeping/README.md) | 0 | 0 | 0 | 0 |
 | ✅ [Done before the split](roadmap/990-done-before-the-split/README.md) | 0 | 0 | 0 | 0 |
-| **All sections** | 31 | 0 | 7 | 0 |
+| **All sections** | 30 | 1 | 6 | 1 |
 
 ## v1 — the committed spine (zero external dependencies)
 
@@ -70,7 +70,7 @@ line, so they overlap Open and Claimed.
 
 - [ ] 🎯 [Rule-4 cold pass queued — the seam fixes' application.](roadmap/040-queued-reviews/030-seam-fixes-application.md)
 - [ ] 🎯 [Rule-4 cold pass queued — the floor block re-stamped at 0a2b7a7.](roadmap/040-queued-reviews/040-floor-restamp-0a2b7a7.md)
-- [ ] 🎯 [Rule-4 cold pass queued — the floor block re-stamped at 2a6d7a4.](roadmap/040-queued-reviews/050-floor-restamp-2a6d7a4.md)
+- [~] ⏳ [Rule-4 cold pass queued — the floor block re-stamped at 2a6d7a4.](roadmap/040-queued-reviews/050-floor-restamp-2a6d7a4.md)
 
 ## Standing threads — options that may never open
 
