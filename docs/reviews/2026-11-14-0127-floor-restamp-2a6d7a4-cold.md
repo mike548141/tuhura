@@ -2,9 +2,11 @@
 
 **Board:** `docs/roadmap/040-queued-reviews/050-floor-restamp-2a6d7a4.md`
 (`040/050`)
-**Status:** BRIEF ONLY 2026-11-14 (UTC) — queued, waiting on Mike's explicit
-approval of Fable work. No pass has run. The held-back sibling is
-`2026-11-14-0127-floor-restamp-2a6d7a4-cold.deferred.md`, beside this file.
+**Status:** PASS 2026-11-22 (UTC) — the Fable cold pass ran under the weekly
+drain order of 2026-11-23 NZDT (drain session `eca14b23`); verdict below the
+divider: 0 MAJOR, 2 MINOR, 3 NOTE. Findings are Mike's to decide. Act 2 (the
+held-back sibling, `2026-11-14-0127-floor-restamp-2a6d7a4-cold.deferred.md`)
+follows once the orchestrator releases it.
 
 ## Provenance
 
@@ -226,3 +228,191 @@ outside this repo's working tree is NOT RUN.
 `2026-11-14-0127-floor-restamp-2a6d7a4-cold.deferred.md`, beside this file,
 holds 6 entries. Open it only after your findings are durably written here;
 then fold it in below your verdict and delete it (`REVIEW.md` rule 1).
+
+---
+
+# Verdict — act 1 (Fable 5.1, cold, 2026-11-22 UTC)
+
+**PASS. 0 MAJOR · 2 MINOR · 3 NOTE.** The floor copy is the canonical text at
+`2a6d7a4` word for word outside the fills; the two hooks are their samples;
+the manifest's seven lines name the current bytes and the metadata claim
+holds for every file; the pin and the visibility declaration are the facts.
+The two MINORs are record-accuracy defects (a miscount in the board item, a
+re-run line in this brief that under-reported), not defects in the delta.
+Findings are Mike's to decide (`REVIEW.md` lifecycle step 4, doctrine by
+function); the reviewer applied nothing.
+
+## Method — the open record
+
+(`REVIEW.md` at `origin/main`, § *A verdict is only as trustworthy as the
+method behind it*.) Order: this brief in full;
+`git merge-base --is-ancestor 1da770b HEAD` (0);
+atelier resolved from `git rev-parse --git-common-dir`/../../atelier, fetched;
+`REVIEW.md` at `2a6d7a4` (lenses, V1–V7, lifecycle) and its diff to
+`origin/main` (+160/−6: the method-record rule, accepted-in-part, top-ups;
+the verdict's shape unchanged); the delta body-free with `coldsweep.py
+--commit 1da770b`; lens 1 assumptions written down before any claim was
+probed; C1–C7 each by command; harvest over `PROPAGATION.md`'s stamp and
+pin-bump rules at the pin and `tools/README.md` § G3 at the pin; lens 4 over
+both hook scripts by reading and by fixture runs; V1–V7. Left out: the
+session log, prior verdicts, the three barred board items, the held sibling
+and the commit body (rule 2; the partition). Every command, file range and
+result is in the reviewer's running log, kept outside the repo; the lines
+below are the ones a finding or a claim rests on. Every run used
+`/usr/bin/python3` and `nice -n 10`; nothing was committed, pushed or written
+to any live system; the one live read was `gh repo view … --json visibility`.
+The atelier tools ran from the checkout at `dc07f9d` (an ancestor of
+`origin/main`, 375 commits past the pin); where a result could depend on tool
+drift, the pin's own tool was run from a scratch `git archive 2a6d7a4 tools`.
+
+## Lens 1 — assumptions named first, then attacked
+
+- A1 the canonical region is exactly `floor:begin`..`floor:end` at
+  `2a6d7a4` and the fills are the only licensed difference → located by
+  anchored grep (lines 115/223), stamp rules read (lines 223–370): held.
+- A2 `pins.py`'s `identical` is a strict comparison after fill
+  normalisation → read `fill_placeholders` and `stampscan._evaluate`:
+  strict on every non-placeholder character; fills unchecked (C4, F5).
+- A3 the hooks are byte copies bar one substitution → diffed: held.
+- A4 the manifest digests are current and "IHDR, IDAT, IEND only" holds for
+  each file → shasum, chunk walk, generator re-run: held.
+- A5 the `visibility` key is read by something and is the fact → floor.py
+  validates it at load, compares it with GitHub inside Actions, and
+  `floor.yml` runs that workflow on every push and PR; `gh` says PUBLIC: held.
+- A6 `pre-merge-commit`'s hand-over target exists and `commit-msg` fails
+  closed without a tools dir → `.githooks/pre-commit` present; fixture runs
+  exit 1 on both failure paths: held.
+- A7 the read-order clause cites rule 2 correctly → rule 2 at the pin
+  (lines 152–170) says exactly that a cold reviewer skips the step: held.
+- A8 CONTRIBUTING's two config lines wire all three hooks → `core.hooksPath`
+  covers the directory, `hooks.atelierTools` the tools: held.
+- A9 no further child obligation at this bump was skipped → the pin-bump
+  duty (replace landed `Pending upstream:` lines) has nothing to act on:
+  `coldsweep -i 'Pending upstream'` → 0 hits.
+
+## Claims C1–C7
+
+- **C1 HOLDS.** `diff <(sed -n 116,222p PROPAGATION.md@2a6d7a4)
+  <(sed -n 2,109p CLAUDE.md)` → three hunks and only three: the heading's
+  `<SHA>`; `<atelier-path>`/`<SHA>` in **Source & drift**; the visibility
+  bullet's two placeholder lines against five filled lines, plus the
+  canonical fence lines. Word for word elsewhere.
+- **C2 DOES NOT HOLD AS WRITTEN (F1).** Region at `0a2b7a7` (lines 106–200,
+  95 lines) against `2a6d7a4` (107 lines): 11 hunks touching **6 of the 9
+  bullets** — *Always stop and confirm*, *Asking*, *Concurrency*, *Doctrine
+  problems point up*, *Source & drift*, *Estate resources*. Untouched: the
+  apex, *Session rhythm*, *This repo's visibility*. "Eight" is a miscount.
+- **C3 HOLDS.** CLAUDE.md names `2a6d7a4` at both sites (lines 2 and 90);
+  `git -C "$ATELIER" merge-base --is-ancestor 2a6d7a4 origin/main` → 0.
+- **C4 HOLDS, with its meaning stated (F5).** `pins.py --child .` → floor
+  copy `identical`, pin `375 behind`, exit 1 (the brief's `4 behind` moved
+  because atelier's mainline advanced; five of those commits touch
+  `PROPAGATION.md`: `978008c7 da6d8dfd c6b1432e 50c04052 a614678f`). What
+  the tool compares: each canonical line holding a placeholder becomes a
+  regex with `(.+?)` per placeholder, matched against runs of one to eight
+  child lines; the captured text is substituted back and the two texts are
+  compared line by line after `rstrip()` only. So `identical` vouches for
+  every canonical word and for nothing inside a fill: a fill may hold any
+  prose up to eight lines and still read `identical`.
+- **C5 HOLDS.** `pre-merge-commit` byte-identical to its sample at the pin;
+  `commit-msg` differs at line 35 only (`<atelier-path>/tools` →
+  `../atelier/tools`). Neither sample changed between the pin and
+  `origin/main`.
+- **C6 HOLDS IN FULL.** 7/7 digests match (`shasum -a 256 | cut -c1-16`).
+  Chunk walk (stdlib): each PNG is `IHDR, IDAT, IEND` and nothing else; the
+  ICO is one 32×32 entry whose payload is a PNG with the same three chunks,
+  no trailing bytes, and byte-equal to `favicon-32.png`. Stronger than eyes:
+  `tools/gen_icons.py --check` (in-memory compare) exits 0, so the committed
+  bytes are what the stdlib generator draws. The manifest meets G3's form at
+  the pin: stanza reason, 16-hex digests, `by= session= on=` on every line;
+  `leakscan.py` → clean, 7 binaries accepted, 0 who/when warnings.
+- **C7 HOLDS.** `gh repo view mike548141/tuhura --json visibility` → PUBLIC
+  (live, read-only; one field printed). The key is consumed: floor.py checks
+  it against GitHub inside Actions, and `.github/workflows/floor.yml` runs
+  atelier's floor on every push and PR.
+
+## Re-run lines (V2)
+
+Every line re-run. `floor.py --plane ci` → exit 0 (reproduces) but with
+**six** advisory findings, not one: `pdlistscan` ×1 and `secretscan` ×5
+(F2). `pins.py` → `identical`, exit 1 (reproduces; count moved, explained
+above). `merge-base` → 0. Hook diffs → as stated. `leakscan` → as stated.
+Digests → 7/7. `gh` → PUBLIC.
+
+## Findings
+
+- **F1 — MINOR — the board item's "eight bullets' wording" is a miscount.**
+  Six bullets changed (C2). A pointer that overstates the delta's spread is
+  a claim stronger than its evidence (V1). Fix: one word in
+  `docs/roadmap/040-queued-reviews/050-floor-restamp-2a6d7a4.md`, Mike's or
+  his delegate's.
+- **F2 — MINOR — this brief's `floor.py` re-run line under-reported.** It
+  says "exit 0, with one advisory: `pdlistscan`". The same command prints
+  five `secretscan` `[advisory/entropy] low-variety-entropy` lines as well
+  (`.github/workflows/ci.yml:23–24`, `tools/deploy.json:4`,
+  `tools/make_fixture_pmtiles.py:18,57`). Those files are unchanged since
+  `1da770b`, `secretscan.py` is unchanged since the pin, and the pin's own
+  `secretscan.py` (scratch `git archive`) prints the same five, so they were
+  there when the brief was written. The lines are two SHA-pinned actions, a
+  hosting account identifier and two git revisions: identifiers, not
+  credentials, and all outside the delta; the finding is the record's
+  accuracy (V1, V2 on the brief; `REVIEW.md` § *Re-run every "live-proven"
+  claim*: the brief-writer owes the same care). No change to the verdict.
+- **F3 — NOTE — `.githooks/pre-commit` was not refreshed at the bump.**
+  Against `tools/pre-commit.sample` at `2a6d7a4` it differs by two comment
+  lines (the note on a repo's `local` block, which this repo uses) and the
+  same path substitution. Behaviour identical; harvest lens only.
+- **F4 — NOTE — context for the next bump (non-goal here).** The canonical
+  floor has moved at `origin/main`: *Asking* now says same turn, not one
+  extra turn; *Source & drift* resolves atelier from `hooks.atelierTools`,
+  "never `../`", which is the worktree gap this brief's *Before you read*
+  step 3 works around; *Estate resources* gains a write-up duty; the
+  visibility check gets its own placeholder. None of it bears on whether this
+  delta copied the pin's text; all of it bears on when the next bump is due.
+- **F5 — NOTE — what `identical` does not say.** The floor block carries a
+  five-line visibility fill (present since before the delta: `2b9c623`
+  line 93) that `pins.py` and `stampscan` never read for content. The fill
+  is true (C7) and in the floor's spirit, but the mechanism would read any
+  fill under eight lines as `identical`, so a child could put doctrine of its
+  own inside the floor block unseen. A matter for atelier's tools, not this
+  delta; recorded for pointing up if Mike wants it raised.
+
+## Standing checklist V1–V7
+
+- **V1** F1, F2. The delta's own files make no claim their bytes do not keep
+  (manifest stanza verified chunk by chunk; hook comments verified by run).
+- **V2** every re-run line re-run; one did not reproduce as written (F2).
+- **V3** the pin SHA is at both CLAUDE.md sites; no stale `0a2b7a7` outside
+  the prior pass's own pointer (`coldsweep -i 0a2b7a7` → 2 hits, both it);
+  CONTRIBUTING names all three hooks. Clean.
+- **V4** the hooks are stamped copies that name no scanner (the registry in
+  `floor.py` decides); the floor block is a stamped copy of one source. Clean.
+- **V5** cross-references reach their rules: the read-order clause →
+  `REVIEW.md` rule 2, lines 152–170 at the pin ("a cold reviewer skips the
+  session-log step"); the hook's "checked by CI only" → `floor.yml` runs the
+  floor on every push and PR; CONTRIBUTING's two lines ↔ the hooks' own
+  install hints. No contradiction found.
+- **V6** hooks read in full and run on fixtures: `$1` quoted, the message
+  travels as an argv element into `floor.py` (no `eval`, no `shell=True`), a
+  message holding `$(…)` and backticks is not evaluated; fail-closed paths
+  exit 1. Manifest prose discloses a generator name, a session id and a
+  date, all permitted by G3. `/security-review` NOT RUN: it scans the
+  pending diff, the hooks are landed, and this worktree's pending diff is
+  the partition's deletion plus this brief (the SL2 caution). Nothing in the
+  delta exposes what a public repo must not.
+- **V7** provenance below.
+
+## Provenance (V7)
+
+Reviewer: Claude Fable 5.1, tier checked at selection. Spawned by a headless
+orchestrator (transcript `4433fe89`), itself started by drain session
+`eca14b23`; both Opus 5.5, off-tier orchestrators holding the context
+partition only — they formed no finding and wrote no severity, and neither
+wrote the brief, the sibling or the delta. Barred sessions (`2402c2a3`,
+`e820bff5`, `89a8835d`, `58027096`) neither started nor instructed this pass.
+Run under Mike's weekly drain order of 2026-11-23 NZDT, verbatim: *"Start a
+fable drain or whatever it is called now. Target 100% of weekly budget by
+11.30am NZT todat"*. Rule 2 kept: the session log, prior verdicts, the three
+barred board items, the commit body and the held sibling were not opened
+before this act was written. One atelier read bears on a finding: the
+`PROPAGATION.md` commits named under C4 (F4).
