@@ -31,6 +31,9 @@ resume breadcrumb — don't start a `[~]` item; take the next open one
 queued** for a non-author to take; the pointer is **refs only** — name the delta
 and the intent record, no evaluative account.
 
+`🎯` on a state line marks a decision that is the principal's to make. It is
+an eye-flag, never state: the bracket alone is the state.
+
 The harvest-integrity gate holds archive stores to finished-state items only — a
 live `[ ]`/`[~]`/`⏳` item in `990-done-before-the-split/` reds the floor.
 
